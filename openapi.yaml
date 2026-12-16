@@ -588,7 +588,8 @@ paths:
       summary: Segnala fine corso
       description: |
         Comunica a Ebigen la conclusione del corso: l'aula entra nella coda di controllo per la verifica dei
-        documenti e la generazione degli attestati.
+        documenti e la generazione degli attestati. La data della segnalazione è restituita nel campo
+        `end_reported_at` dell'aula.
 
         - Consentito solo **dopo la data di fine corso** indicata alla creazione dell'aula, e solo alla STA principale.
         - `attachments[]`: i documenti di fine corso (registri, firme, verbali). Consigliato inviarli **in questa stessa
@@ -994,6 +995,10 @@ components:
         deleted_at: { type: [string, 'null'], format: date-time, description: Data di spostamento nel cestino. }
         authorization_date: { type: [string, 'null'], format: date }
         authorization_note: { type: [string, 'null'], description: "Nota di Ebigen sull'autorizzazione." }
+        end_reported_at:
+          type: [string, 'null']
+          format: date
+          description: Data della segnalazione di fine corso (Segnala fine corso), come la colonna "Data segnalazione" del portale. `null` se la fine corso non è ancora stata segnalata.
         started_at: { type: string, format: date }
         completed_at: { type: [string, 'null'], format: date }
         collaboration: { type: [string, 'null'] }

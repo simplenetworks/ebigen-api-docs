@@ -39,7 +39,8 @@ description: "Dal corso all'attestato, passo per passo"
     Dal giorno dopo la data di fine corso segnalate la conclusione con
     [Segnala fine corso](/api-reference/fine-corso/segnala-fine-corso), **allegando nella stessa chiamata** i documenti
     (registri, firme, verbali). Se in seguito Ebigen chiede un documento mancante, aggiungetelo con
-    [Carica allegati](/api-reference/fine-corso/carica-allegati).
+    [Carica allegati](/api-reference/fine-corso/carica-allegati). Nell'aula, il campo `end_reported_at` indica
+    la data della segnalazione (`null` se non è ancora stata fatta).
   </Step>
 
   <Step title="Scaricare gli attestati">
